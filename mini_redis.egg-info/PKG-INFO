@@ -1,0 +1,4 @@
+Metadata-Version: 2.4
+Name: mini-redis
+Version: 0.1.0
+Summary: A Redis-like in-memory database built in Python
