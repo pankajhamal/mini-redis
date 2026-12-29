@@ -86,3 +86,67 @@ class MiniRedis:
             del self.expiry[key]
             return -2
         return int(remaining)
+
+    def lpush(self, key, *values):
+        if key not in self.storage:
+            self.storage[key] = []
+        if not isinstance(self.storage[key], list):
+            raise TypeError("WRONGTYPE Operation against a key holding the wrong king of value")
+        for value in values:
+            self.storage[key].insert(0, str(value))
+        return len(self.storage[key])
+
+    def rpush(self, key, *values):
+        if key not in self.storage:
+            self.storage[key] = []
+        if not isinstance(self.storage[key], list):
+            raise TypeError("WRONGTYPE Operation against a key holding the wrong king of value")
+        for value in values:
+            self.storage[key].append(str(value))
+        return len(self.storage[key])
+    
+
+    def lpop(self, key):
+        if key not in self.storage:
+            return None
+
+        if not isinstance(self.storage[key], list):
+            raise TypeError("WRONGTYPE")
+
+        value = self.storage[key].pop(0)
+
+        if not self.storage[key]:
+            del self.storage[key] 
+
+        return value
+
+    def rpop(self, key, *values):
+        if key not in self.storage:
+            return None
+        if not isinstance(self.storage[key], list):
+            raise TypeError("WRONGTYPE")
+
+        value = self.storage[key].pop()
+
+        if not self.storage[key]:
+            del self.storage[key]
+
+        return value
+    
+
+    def llen(self, key):
+        if key not in self.storage:
+            return 0
+        if not isinstance(self.storage[key], list):
+            raise TypeError("WRONGTYPE")
+
+        return len(self.storage[key])
+
+    def lrange(self, key, start, stop):
+        if key not in self.storage:
+            return []
+        if not isinstance(self.storage[key], list):
+            raise TypeError("WRONTTYPE")
+
+        return self.storage[key][start:stop + 1 if stop != -1 else None]
+

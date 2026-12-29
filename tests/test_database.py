@@ -59,3 +59,11 @@ time.sleep(2)
 db.set("session", "xyz789")
 
 print(db.ttl("session"))
+
+#REDIS LIST
+print(db.lpush("tasks", "task1"))
+print(db.lpush("tasks", "task2"))
+print(db.lpush("tasks", "task3"))
+print(db.lpush("tasks", "task4"))
+
+print(db.storage)
